@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Underground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+    <header class="site-header">
+        <a class="brand-link" href="underground-landing.html">Underground</a>
+        <nav class="site-nav">
+            <a href="feed.html" class="nav-link">Feed</a>
+            <a href="events.html" class="nav-link active">Events</a>
+            <a href="collabs.html" class="nav-link">Collabs</a>
+            <a href="map.html" class="nav-link">Map</a>
+            <a href="profile.html" class="nav-link">Profile</a>
+        </nav>
+        <div class="site-actions">
+            <button class="btn-post" type="button">Post</button>
+            <img class="avatar" src="assets/profile-icon.png" alt="Profile" />
+        </div>
+    </header>
+
+    <main class="page-main">
+        <h1 class="page-title">Event Board</h1>
+
+        <div class="filter-row filter-row--split" data-tab-group>
+            <button class="filter-chip active" type="button">All</button>
+            <div class="filter-group-right">
+                <button class="filter-chip" type="button">Tonight</button>
+                <button class="filter-chip" type="button">This Week</button>
+                <button class="filter-chip" type="button">Free</button>
+                <button class="filter-chip" type="button">Type</button>
+            </div>
+        </div>
+
+        <section class="split-layout" aria-label="Events and map layout">
+            <div class="wide-card-list">
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Music Event</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Music</p>
+                            <p class="wide-card-title">Open Mic Night</p>
+                            <p class="wide-card-meta">C'mon Everybody · Brooklyn · Fri Apr 12 · 8PM</p>
+                            <p class="wide-card-extra">Free</p>
+                            <button class="wide-card-btn" type="button">RSVP</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Art Event</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Art</p>
+                            <p class="wide-card-title">Late Night Gallery Walk</p>
+                            <p class="wide-card-meta">Barbican Centre · London · Sat Apr 13 · 7PM</p>
+                            <p class="wide-card-extra">$5</p>
+                            <button class="wide-card-btn" type="button">RSVP</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Dance Event</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Dance</p>
+                            <p class="wide-card-title">Afrobeats Workshop</p>
+                            <p class="wide-card-meta">Dance Attic · Fulham · Sun Apr 14 · 2PM</p>
+                            <p class="wide-card-extra">Free</p>
+                            <button class="wide-card-btn" type="button">RSVP</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Film Event</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Film</p>
+                            <p class="wide-card-title">Short Film Screening</p>
+                            <p class="wide-card-meta">Genesis Cinema · Mile End · Mon Apr 15 · 9PM</p>
+                            <p class="wide-card-extra">$8</p>
+                            <button class="wide-card-btn" type="button">RSVP</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Music Event</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Music</p>
+                            <p class="wide-card-title">Jazz in the Yard</p>
+                            <p class="wide-card-meta">The Yard Theatre · Hackney · Tue Apr 16 · 6PM</p>
+                            <p class="wide-card-extra">Free</p>
+                            <button class="wide-card-btn" type="button">RSVP</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="side-panel side-panel--event" aria-label="Map preview">
+                <span class="map-marker" style="top: 26%; left: 24%;"></span>
+                <span class="map-marker" style="top: 33%; left: 55%;"></span>
+                <span class="map-marker" style="top: 49%; left: 36%;"></span>
+                <span class="map-marker" style="top: 62%; left: 66%;"></span>
+                <span class="panel-placeholder">[ Map preview ]</span>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Event detail overlay -->
+    <div class="feed-overlay" id="eventOverlay" role="dialog" aria-modal="true" aria-label="Event detail">
+        <div class="feed-modal" id="eventModal">
+            <div class="feed-modal-media"></div>
+            <button class="feed-modal-heart" type="button" aria-label="Save" aria-pressed="false">&#9825;</button>
+            <p class="feed-modal-category" id="eventModalCategory"></p>
+            <p class="feed-modal-title" id="eventModalTitle"></p>
+            <p class="feed-modal-meta event-modal-meta" id="eventModalMeta"></p>
+            <p class="feed-modal-desc">Description</p>
+            <p class="feed-modal-stats" id="eventModalStats"></p>
+            <button class="feed-modal-rsvp" type="button">RSVP</button>
+        </div>
+    </div>
+
+    <script src="shared-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Underground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+    <header class="site-header">
+        <a class="brand-link" href="underground-landing.html">Underground</a>
+        <nav class="site-nav">
+            <a href="feed.html" class="nav-link">Feed</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="collabs.html" class="nav-link">Collabs</a>
+            <a href="map.html" class="nav-link">Map</a>
+            <a href="profile.html" class="nav-link active">Profile</a>
+        </nav>
+        <div class="site-actions">
+            <button class="btn-post" type="button">Post</button>
+            <img class="avatar" src="assets/profile-icon.png" alt="Profile" />
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="profile-hero">
+            <h1 class="profile-username">@tanaya.agarwal</h1>
+            <p class="profile-subtitle">Tanaya Agarwal · East Village · Visual Artist &amp; Creative Coder</p>
+            <div class="profile-stats">
+                <div class="profile-stat-card">
+                    <span class="profile-stat-num">12</span>
+                    <span class="profile-stat-label">Posts</span>
+                </div>
+                <div class="profile-stat-card">
+                    <span class="profile-stat-num">11k</span>
+                    <span class="profile-stat-label">Followers</span>
+                </div>
+                <div class="profile-stat-card">
+                    <span class="profile-stat-num">8</span>
+                    <span class="profile-stat-label">Collabs</span>
+                </div>
+            </div>
+            <button class="btn-edit-profile" type="button">Edit Profile</button>
+        </div>
+
+        <div class="filter-row filter-row--profile" data-tab-group>
+            <button class="filter-chip active" type="button">Work</button>
+            <button class="filter-chip" type="button">Events</button>
+            <button class="filter-chip" type="button">Collabs</button>
+            <button class="filter-chip" type="button">Saved</button>
+        </div>
+
+        <section class="three-grid" aria-label="Profile cards">
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Visual Artist</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Work</p>
+                        <p class="square-card-title">Interactive mural study</p>
+                        <p class="square-card-meta">@tanaya.agarwal · East Village</p>
+                        <p class="square-card-stats">412 views · Updated today</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Creative Coder</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Work</p>
+                        <p class="square-card-title">Generative poster set</p>
+                        <p class="square-card-meta">@tanaya.agarwal · Manhattan</p>
+                        <p class="square-card-stats">296 views · 1d ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Exhibition</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Event</p>
+                        <p class="square-card-title">Neighborhood media showcase</p>
+                        <p class="square-card-meta">@tanaya.agarwal · Lower East Side</p>
+                        <p class="square-card-stats">58 going · Fri 7pm</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Workshop</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Saved</p>
+                        <p class="square-card-title">Projection mapping masterclass</p>
+                        <p class="square-card-meta">@lightlab · Brooklyn</p>
+                        <p class="square-card-stats">Saved 3h ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Sketchbook</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Work</p>
+                        <p class="square-card-title">Ink and code studies</p>
+                        <p class="square-card-meta">@tanaya.agarwal · East Village</p>
+                        <p class="square-card-stats">144 views · 2d ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Collab</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Collab</p>
+                        <p class="square-card-title">Looking for sound artist</p>
+                        <p class="square-card-meta">@tanaya.agarwal · Manhattan</p>
+                        <p class="square-card-stats">8 responses · 5h ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Portfolio</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Work</p>
+                        <p class="square-card-title">Motion poster archive</p>
+                        <p class="square-card-meta">@tanaya.agarwal · NYC</p>
+                        <p class="square-card-stats">522 views · 1w ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Mentorship</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Saved</p>
+                        <p class="square-card-title">Crit session with Maya Lee</p>
+                        <p class="square-card-meta">@creativecircle · Online</p>
+                        <p class="square-card-stats">Booked for Sunday</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Install</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Event</p>
+                        <p class="square-card-title">Downtown night projection</p>
+                        <p class="square-card-meta">@tanaya.agarwal · SoHo</p>
+                        <p class="square-card-stats">Sat · 9pm</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Profile card overlay -->
+    <div class="feed-overlay" id="feedOverlay" role="dialog" aria-modal="true" aria-label="Card detail">
+        <div class="feed-modal" id="feedModal">
+            <div class="feed-modal-media"></div>
+            <button class="feed-modal-heart" type="button" aria-label="Save" aria-pressed="false">&#9825;</button>
+            <p class="feed-modal-category" id="modalCategory"></p>
+            <p class="feed-modal-title" id="modalTitle"></p>
+            <p class="feed-modal-meta" id="modalMeta"></p>
+            <p class="feed-modal-desc">Description</p>
+            <p class="feed-modal-stats" id="modalStats"></p>
+            <button class="feed-modal-rsvp" type="button">Details</button>
+        </div>
+    </div>
+
+    <script src="shared-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum Borough {
+  MANHATTAN
+  BROOKLYN
+  BRONX
+  QUEENS
+  STATEN_ISLAND
+  OTHER
+}
+
+enum UserType {
+  CREATOR
+  FAN
+  CONNECTOR
+  LURKER
+}
+
+enum EventStatus {
+  UPCOMING
+  ONGOING
+  PAST
+  CANCELLED
+}
+
+enum CompensationType {
+  PAID
+  UNPAID
+  NEGOTIABLE
+}
+
+enum CollabStatus {
+  OPEN
+  CLOSED
+}
+
+enum ResourceType {
+  SPACE
+  MATERIALS
+  ZINES
+  MERCH
+  SKILLS
+  COMMISSIONS
+  MENTORSHIP
+}
+
+enum PriceType {
+  FREE
+  PAID
+  TRADE
+}
+
+enum SaveItemType {
+  POST
+  EVENT
+  COLLAB
+  RESOURCE
+}
+
+enum ReactionType {
+  FIRE
+  HEART
+  CLAP
+  EYES
+}
+
+enum NotificationType {
+  NEW_FOLLOWER
+  EVENT_RSVP
+  COLLAB_APP
+  NEW_DM
+  REVIEW
+  REACTION
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+// ─── Models ───────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  displayName  String?
+  bio          String?
+  avatarUrl    String?
+  websiteUrl   String?
+  location     String?
+  borough      Borough  @default(OTHER)
+  userType     UserType @default(LURKER)
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  posts         Post[]
+  events        Event[]
+  collabs       CollabCall[]
+  resources     Resource[]
+  savedItems    Save[]
+  following     Follow[]         @relation("follower")
+  followers     Follow[]         @relation("following")
+  sentDMs       DirectMessage[]  @relation("sender")
+  receivedDMs   DirectMessage[]  @relation("receiver")
+  notifications Notification[]
+  reactions     Reaction[]
+  reviews       Review[]         @relation("reviewer")
+  receivedReviews Review[]       @relation("reviewTarget")
+  rsvps         RSVP[]
+  applications  Application[]
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  description String?
+  mediaUrls   String[]
+  tags        String[]
+  category    String?
+  isPublished Boolean  @default(false)
+  viewCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Reactions and saves are polymorphic — handled at the application layer via Reaction.itemId / Save.itemId
+}
+
+model Event {
+  id          String      @id @default(cuid())
+  userId      String
+  title       String
+  description String?
+  borough     Borough     @default(OTHER)
+  venue       String?
+  address     String?
+  startDate   DateTime
+  endDate     DateTime?
+  imageUrl    String?
+  tags        String[]
+  isFree      Boolean     @default(true)
+  ticketPrice Decimal?    @db.Decimal(10, 2)
+  ticketUrl   String?
+  rsvpCount   Int         @default(0)
+  status      EventStatus @default(UPCOMING)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rsvps   RSVP[]
+  reviews Review[]
+}
+
+model CollabCall {
+  id           String           @id @default(cuid())
+  userId       String
+  title        String
+  description  String?
+  skills       String[]
+  tags         String[]
+  borough      Borough          @default(OTHER)
+  compensation CompensationType @default(NEGOTIABLE)
+  timeline     String?
+  status       CollabStatus     @default(OPEN)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications Application[]
+}
+
+model Resource {
+  id          String       @id @default(cuid())
+  userId      String
+  title       String
+  description String?
+  type        ResourceType
+  borough     Borough      @default(OTHER)
+  priceType   PriceType    @default(FREE)
+  price       Decimal?     @db.Decimal(10, 2)
+  tags        String[]
+  contactInfo String?
+  imageUrl    String?
+  isAvailable Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+}
+
+model Save {
+  id        String       @id @default(cuid())
+  userId    String
+  itemType  SaveItemType
+  itemId    String
+  createdAt DateTime     @default(now())
+
+  // itemId is polymorphic — resolved at the application layer based on itemType
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemType, itemId])
+  // Index for polymorphic lookups: "all saves on item X"
+  @@index([itemType, itemId])
+}
+
+model Reaction {
+  id           String       @id @default(cuid())
+  userId       String?
+  sessionToken String?
+  itemType     String
+  itemId       String
+  type         ReactionType
+  createdAt    DateTime     @default(now())
+
+  // itemId is polymorphic — resolved at the application layer based on itemType
+  // sessionToken supports anonymous Lurker reactions (stored in httpOnly cookie)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, itemType, itemId, type])
+  @@unique([sessionToken, itemType, itemId, type])
+  // Index for polymorphic lookups: "all reactions on item X"
+  @@index([itemType, itemId])
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  userId       String
+  eventId      String?
+  targetUserId String?
+  rating       Int
+  body         String?
+  createdAt    DateTime @default(now())
+
+  user        User   @relation("reviewer", fields: [userId], references: [id], onDelete: Cascade)
+  event       Event? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  targetUser  User?  @relation("reviewTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+}
+
+model DirectMessage {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  body       String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("sender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id            String           @id @default(cuid())
+  userId        String
+  type          NotificationType
+  referenceId   String?
+  referenceType String?
+  message       String
+  isRead        Boolean          @default(false)
+  createdAt     DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Application {
+  id          String            @id @default(cuid())
+  userId      String
+  collabCallId String
+  coverNote   String?
+  status      ApplicationStatus @default(PENDING)
+  createdAt   DateTime          @default(now())
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collabCall CollabCall @relation(fields: [collabCallId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, collabCallId])
+}
+
+model RSVP {
+  id        String   @id @default(cuid())
+  userId    String
+  eventId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Map - Underground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+    <header class="site-header">
+        <a class="brand-link" href="underground-landing.html">Underground</a>
+        <nav class="site-nav">
+            <a href="feed.html" class="nav-link">Feed</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="collabs.html" class="nav-link">Collabs</a>
+            <a href="map.html" class="nav-link active">Map</a>
+            <a href="profile.html" class="nav-link">Profile</a>
+        </nav>
+        <div class="site-actions">
+            <button class="btn-post" type="button">Post</button>
+            <img class="avatar" src="assets/profile-icon.png" alt="Profile" />
+        </div>
+    </header>
+
+    <main class="page-main">
+        <h1 class="page-title">Resource Map</h1>
+
+        <div class="filter-row filter-row--split" data-tab-group>
+            <button class="filter-chip active" type="button">All</button>
+            <div class="filter-group-right">
+                <button class="filter-chip" type="button">Spaces</button>
+                <button class="filter-chip" type="button">Equipment</button>
+                <button class="filter-chip" type="button">Materials</button>
+                <button class="filter-chip" type="button">Mentorship</button>
+            </div>
+        </div>
+
+        <section class="split-layout" aria-label="Resources and map layout">
+            <div class="wide-card-list">
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Recording Studio</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Recording Studio</p>
+                            <p class="wide-card-title">Studio A - Bushwick</p>
+                            <p class="wide-card-meta">9am-9pm · Mon-Sat</p>
+                            <p class="wide-card-extra">$75/h</p>
+                            <button class="wide-card-btn" type="button">Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Studio Space</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Studio Space</p>
+                            <p class="wide-card-title">Barcade St. Marks</p>
+                            <p class="wide-card-meta">10am-4pm · Weekends</p>
+                            <p class="wide-card-extra">$100/h</p>
+                            <button class="wide-card-btn" type="button">Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Equipment</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Equipment</p>
+                            <p class="wide-card-title">Camera Gear Lending</p>
+                            <p class="wide-card-meta">10am-6pm · Weekdays</p>
+                            <p class="wide-card-extra">Free (members)</p>
+                            <button class="wide-card-btn" type="button">Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Materials</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Materials</p>
+                            <p class="wide-card-title">Textile and Print Lab</p>
+                            <p class="wide-card-meta">12pm-8pm · Tue-Sun</p>
+                            <p class="wide-card-extra">$20/session</p>
+                            <button class="wide-card-btn" type="button">Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="wide-card">
+                    <div class="wide-card-inner">
+                        <div class="wide-card-face wide-card-front">Mentorship</div>
+                        <div class="wide-card-face wide-card-back">
+                            <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                            <p class="wide-card-category">Mentorship</p>
+                            <p class="wide-card-title">1:1 with Nia Osei</p>
+                            <p class="wide-card-meta">By appointment · Flexible</p>
+                            <p class="wide-card-extra">Free</p>
+                            <button class="wide-card-btn" type="button">Details</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="side-panel" aria-label="Neighborhood map">
+                <span class="map-marker" style="top: 19%; left: 20%;"></span>
+                <span class="map-marker" style="top: 35%; left: 42%;"></span>
+                <span class="map-marker" style="top: 44%; left: 67%;"></span>
+                <span class="map-marker" style="top: 58%; left: 31%;"></span>
+                <span class="map-marker" style="top: 71%; left: 57%;"></span>
+                <span class="panel-placeholder">[ Resource map ]</span>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Resource card overlay -->
+    <div class="feed-overlay" id="mapOverlay" role="dialog" aria-modal="true" aria-label="Resource detail">
+        <div class="feed-modal" id="mapModal">
+            <div class="feed-modal-media"></div>
+            <button class="feed-modal-heart" type="button" aria-label="Save" aria-pressed="false">&#9825;</button>
+            <p class="feed-modal-category" id="mapModalCategory"></p>
+            <p class="feed-modal-title" id="mapModalTitle"></p>
+            <p class="feed-modal-meta" id="mapModalMeta"></p>
+            <p class="feed-modal-desc">Description</p>
+            <p class="feed-modal-stats" id="mapModalStats"></p>
+            <button class="feed-modal-rsvp" type="button">Book</button>
+        </div>
+    </div>
+
+    <script src="shared-ui.js"></script>
+</body>
+</html>

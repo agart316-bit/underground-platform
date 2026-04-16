@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - Underground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+    <header class="site-header">
+        <a class="brand-link" href="underground-landing.html">Underground</a>
+        <nav class="site-nav">
+            <a href="feed.html" class="nav-link active">Feed</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="collabs.html" class="nav-link">Collabs</a>
+            <a href="map.html" class="nav-link">Map</a>
+            <a href="profile.html" class="nav-link">Profile</a>
+        </nav>
+        <div class="site-actions">
+            <button class="btn-post" type="button">Post</button>
+            <img class="avatar" src="assets/profile-icon.png" alt="Profile" />
+        </div>
+    </header>
+
+    <main class="page-main">
+        <h1 class="page-title">For You</h1>
+
+        <div class="filter-row" data-tab-group>
+            <button class="filter-chip active" type="button">All</button>
+            <div class="filter-group">
+                <button class="filter-chip" type="button">Following</button>
+                <button class="filter-chip" type="button">Events</button>
+                <button class="filter-chip" type="button">Collabs</button>
+                <button class="filter-chip" type="button">Portfolios</button>
+                <button class="filter-chip" type="button">Resources</button>
+            </div>
+        </div>
+
+        <section class="feed-grid" aria-label="Feed cards">
+            <!-- Hero card: spans 2 columns × 2 rows -->
+            <article class="square-card feed-hero-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Collab Call</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Collab Call</p>
+                        <p class="square-card-title">Vocalist for indie EP</p>
+                        <p class="square-card-meta">@ramirez_music · Brooklyn</p>
+                        <p class="square-card-stats">3 responses · 2h ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Right column: 2 stacked small cards -->
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Event</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Event</p>
+                        <p class="square-card-title">Rooftop Jazz Night</p>
+                        <p class="square-card-meta">@venue_dalston · Hackney</p>
+                        <p class="square-card-stats">47 going · Tomorrow</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Portfolio</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Portfolio</p>
+                        <p class="square-card-title">Lo-fi beats collection</p>
+                        <p class="square-card-meta">@beatsbymarco · Brixton</p>
+                        <p class="square-card-stats">128 views · 5h ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom row: 3 equal cards -->
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Collab Call</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Collab Call</p>
+                        <p class="square-card-title">Drummer for punk project</p>
+                        <p class="square-card-meta">@the_noisy_band · Peckham</p>
+                        <p class="square-card-stats">1 response · 4h ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Resource</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Resource</p>
+                        <p class="square-card-title">Free mixing masterclass</p>
+                        <p class="square-card-meta">@studio_collective · Shoreditch</p>
+                        <p class="square-card-stats">214 saves · 1d ago</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="square-card">
+                <div class="square-card-inner">
+                    <div class="square-card-face square-card-front">Event</div>
+                    <div class="square-card-face square-card-back">
+                        <button class="card-heart" type="button" aria-label="Save card" aria-pressed="false">&#9825;</button>
+                        <p class="square-card-category">Event</p>
+                        <p class="square-card-title">Underground Open Mic</p>
+                        <p class="square-card-meta">@the_arch · Bermondsey</p>
+                        <p class="square-card-stats">22 going · Sat 8pm</p>
+                        <button class="square-card-btn" type="button">Details</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Card detail overlay -->
+    <div class="feed-overlay" id="feedOverlay" role="dialog" aria-modal="true" aria-label="Card detail">
+        <div class="feed-modal" id="feedModal">
+            <div class="feed-modal-media"></div>
+            <button class="feed-modal-heart" type="button" aria-label="Save" aria-pressed="false">&#9825;</button>
+            <p class="feed-modal-category" id="modalCategory"></p>
+            <p class="feed-modal-title" id="modalTitle"></p>
+            <p class="feed-modal-meta" id="modalMeta"></p>
+            <p class="feed-modal-desc">Description</p>
+            <p class="feed-modal-stats" id="modalStats"></p>
+            <button class="feed-modal-rsvp" type="button">RSVP</button>
+        </div>
+    </div>
+
+    <script src="shared-ui.js"></script>
+</body>
+</html>
